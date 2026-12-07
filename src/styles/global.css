@@ -1108,6 +1108,14 @@ a {
 }
 
 @media (max-width: 820px) {
+  .site-header.is-menu-open,
+  .site-header.is-scrolled.is-menu-open {
+    background: rgba(242, 244, 247, 0.55);
+    backdrop-filter: blur(28px) saturate(120%);
+    -webkit-backdrop-filter: blur(28px) saturate(120%);
+    box-shadow: 0 12px 32px rgba(17, 22, 29, 0.14);
+  }
+
   .nav-bar {
     grid-template-columns: auto auto;
   }

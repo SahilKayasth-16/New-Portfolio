@@ -17,7 +17,9 @@ export function Navbar({ activeSection }) {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
+    <header
+      className={`site-header${isScrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}
+    >
       <div className="container">
         <nav className="nav-bar" aria-label="Primary navigation">
           <a href="#home" className="brand-mark">
