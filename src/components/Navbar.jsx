@@ -16,6 +16,25 @@ export function Navbar({ activeSection }) {
 
   const closeMobile = () => setMobileOpen(false);
 
+  const handleMobileNavClick = (event, href) => {
+    event.preventDefault();
+    const targetId = href.replace('#', '');
+    setMobileOpen(false);
+
+    requestAnimationFrame(() => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const headerOffset = 88;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+      window.scrollTo({
+        top,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    });
+  };
+
   return (
     <header
       className={`site-header${isScrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}
@@ -75,10 +94,10 @@ export function Navbar({ activeSection }) {
             <motion.div
               id="mobile-nav-drawer"
               className="mobile-drawer"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
             >
               {NAV_LINKS.map((item) => {
                 const sectionId = item.href.replace('#', '');
@@ -88,7 +107,7 @@ export function Navbar({ activeSection }) {
                     key={item.href}
                     href={item.href}
                     className={`mobile-drawer__link${isActive ? ' is-active' : ''}`}
-                    onClick={closeMobile}
+                    onClick={(event) => handleMobileNavClick(event, item.href)}
                   >
                     {item.label}
                   </a>
